@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menna Mohamed — Senior Translator & Transcreator</title>
+<meta name="description" content="Senior Arabic Translator & Transcreator specializing in Marketing, Gaming, Medical, and EdTech localization. Over 7+ years of experience for clients like Spotify, Uber, League of Legends, and Mayo Clinic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #071315;
+    --bg-surface: #0c1f21;
+    --bg-surface-hover: #122d30;
+    --primary: #e2a53b; /* Warm Gold */
+    --primary-light: #f5c46e;
+    --primary-glow: rgba(226, 165, 59, 0.12);
+    --secondary: #dca592; /* Rose Gold */
+    --text-champagne: #f4ece1;
+    --text-muted: #869b9e;
+    --border: rgba(244, 236, 225, 0.07);
+    --border-hover: rgba(226, 165, 59, 0.25);
+    
+    --font-heading: 'Fraunces', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-arabic: 'Cairo', sans-serif;
+    
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text-champagne);
+    font-family: var(--font-body);
+    line-height: 1.62;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  
+  /* ---------- SCROLL ANIMATION DEFAULTS ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(7, 19, 21, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  nav.scrolled {
+    padding: 4px 0;
+    background: rgba(7, 19, 21, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+  .logo { font-family: var(--font-heading); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; }
+  .logo span { color: var(--primary); }
+  .navlinks { display: flex; gap: 36px; font-size: 0.9rem; font-weight: 500; align-items: center; }
+  .navlinks a { opacity: 0.78; transition: var(--transition); position: relative; padding: 8px 0; }
+  .navlinks a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+    background-color: var(--primary); transition: var(--transition);
+  }
+  .navlinks a:hover { opacity: 1; color: var(--primary); }
+  .navlinks a:hover::after { width: 100%; }
+  
+  /* Mobile nav toggler */
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text-champagne); margin: 4px 0; transition: var(--transition); }
+  .nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    position: relative;
+    padding: 180px 0 100px;
+    background: 
+      radial-gradient(circle at 85% 20%, rgba(226, 165, 59, 0.12), transparent 45%),
+      radial-gradient(circle at 15% 75%, rgba(220, 165, 146, 0.08), transparent 45%),
+      var(--bg);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--primary); font-weight: 600; margin-bottom: 24px;
+    display: inline-block;
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 5.2vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  h1 em {
+    font-style: italic; font-weight: 400; color: var(--primary);
+  }
+  .hero-sub {
+    font-size: 1.08rem; color: var(--text-muted); max-width: 580px; margin-bottom: 36px;
+    line-height: 1.65;
+  }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: 6px; font-size: 0.92rem; font-weight: 600;
+    transition: var(--transition); cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: var(--bg); border: 1px solid var(--primary); }
+  .btn-primary:hover { background: var(--primary-light); border-color: var(--primary-light); transform: translateY(-3px); box-shadow: 0 10px 20px var(--primary-glow); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text-champagne); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+  .ticker {
+    height: 48px;
+    overflow: hidden;
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 400;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    background: rgba(12, 31, 33, 0.4);
+    border-radius: 4px;
+    padding: 0 16px;
+    max-width: 560px;
+  }
+  .ticker-track {
+    display: flex; flex-direction: column;
+    animation: tick 9s steps(3) infinite;
+  }
+  .ticker-track span { height: 48px; display: flex; align-items: center; gap: 12px; }
+  .ticker-track span small {
+    font-family: var(--font-body); font-weight: 600; font-size: 0.65rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary);
+    background: rgba(226, 165, 59, 0.1); padding: 2px 6px; border-radius: 3px;
+  }
+  .ticker-track span.ar { font-family: var(--font-arabic); direction: rtl; font-size: 1.25rem; font-weight: 600; }
+  @keyframes tick {
+    0%, 28% { transform: translateY(0); }
+    33%, 61% { transform: translateY(-48px); }
+    66%, 94% { transform: translateY(-96px); }
+    100% { transform: translateY(-144px); }
+  }
+
+  /* Hero Image container */
+  .hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+  }
+  .hero-image-container {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--border);
+    z-index: 2;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  }
+  .hero-image-container::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 65%, rgba(7, 19, 21, 0.5));
+    z-index: 3; pointer-events: none;
+  }
+  .hero-image {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-image-wrapper:hover .hero-image { transform: scale(1.05); }
+  .hero-image-wrapper::before {
+    content: '';
+    position: absolute; inset: -10px;
+    border: 1px dashed rgba(226, 165, 59, 0.3);
+    border-radius: 26px; z-index: 1; pointer-events: none;
+    transition: var(--transition);
+  }
+  .hero-image-wrapper:hover::before {
+    transform: scale(1.02) rotate(1deg);
+    border-color: var(--primary);
+    border-style: solid;
+  }
+
+  /* ---------- BRAND MARQUEE ---------- */
+  .marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(12, 31, 33, 0.25);
+    margin-top: 40px;
+  }
+  .marquee::before, .marquee::after {
+    content: ""; position: absolute; top: 0; width: 100px; height: 100%; z-index: 2; pointer-events: none;
+  }
+  .marquee::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+  .marquee::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+  .marquee-content { display: inline-block; animation: scrollMarquee 35s linear infinite; }
+  .marquee-item {
+    display: inline-block; margin: 0 45px;
+    font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem;
+    color: var(--text-muted); opacity: 0.65; transition: var(--transition);
+  }
+  .marquee-item span { color: var(--primary); font-family: var(--font-body); font-weight: 700; margin-right: 6px; }
+  .marquee-item:hover { color: var(--text-champagne); opacity: 1; }
+  @keyframes scrollMarquee {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+
+  /* ---------- SECTION CORE ---------- */
+  section { padding: 110px 0; border-bottom: 1px solid var(--border); }
+  .section-head { margin-bottom: 60px; max-width: 680px; }
+  .num { font-size: 0.78rem; letter-spacing: 0.18em; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+  h2 { font-family: var(--font-heading); font-weight: 500; font-size: clamp(2rem, 3.8vw, 2.8rem); margin-top: 12px; line-height: 1.15; }
+  
+  /* ---------- ABOUT ---------- */
+  .about-grid {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: center;
+  }
+  .about-image-wrapper {
+    position: relative; width: 100%; max-width: 360px; margin: 0 auto;
+  }
+  .about-image-container {
+    position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+    aspect-ratio: 1 / 1.05; border: 1px solid var(--border); z-index: 2;
+  }
+  .about-image {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .about-image-wrapper:hover .about-image { transform: scale(1.05); }
+  .about-image-wrapper::before {
+    content: '';
+    position: absolute; top: 20px; left: -20px; width: 100%; height: 100%;
+    border: 1.5px solid var(--primary); border-radius: 16px; z-index: 1; pointer-events: none;
+    transition: var(--transition);
+  }
+  .about-image-wrapper:hover::before { transform: translate(8px, -8px); }
+  
+  .about-content { display: flex; flex-direction: column; gap: 24px; }
+  .about-content p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
+  .langs { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .lang-chip {
+    border: 1px solid var(--border); padding: 10px 20px; border-radius: 40px;
+    font-size: 0.88rem; display: flex; align-items: center; gap: 8px;
+    background: rgba(12, 31, 33, 0.2); transition: var(--transition);
+  }
+  .lang-chip:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+  
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 16px; }
+  .stat-card {
+    background: var(--bg-surface); border: 1px solid var(--border); padding: 24px; border-radius: 8px;
+    transition: var(--transition);
+  }
+  .stat-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .stat-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+  .stat-val { font-family: var(--font-heading); font-size: 1.45rem; font-weight: 600; color: var(--primary); margin-top: 6px; }
+
+  /* ---------- INTERACTIVE TRANSCREATION DEMO ---------- */
+  .transcreation-section { background: radial-gradient(ellipse at 50% 50%, rgba(220, 165, 146, 0.05), transparent); }
+  .tc-widget {
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); margin-top: 40px;
+  }
+  .tc-nav { display: flex; border-bottom: 1px solid var(--border); background: rgba(7, 19, 21, 0.3); }
+  .tc-tab {
+    flex: 1; background: none; border: none; padding: 18px 20px; color: var(--text-muted);
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    border-bottom: 2px solid transparent; text-align: center;
+  }
+  .tc-tab.active {
+    color: var(--primary); border-bottom-color: var(--primary); background: rgba(12, 31, 33, 0.3);
+  }
+  .tc-tab:hover:not(.active) { color: var(--text-champagne); }
+  
+  .tc-body { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .tc-source-col { border-right: 1px solid var(--border); padding-right: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .tc-dest-col { display: flex; flex-direction: column; gap: 24px; }
+  
+  .tc-tag {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700;
+    margin-bottom: 10px; display: inline-block; padding: 3px 8px; border-radius: 3px;
+  }
+  .tc-tag.source { color: var(--secondary); background: rgba(220, 165, 146, 0.1); width: fit-content; }
+  .tc-tag.literal { color: #f28b82; background: rgba(242, 139, 130, 0.1); width: fit-content; }
+  .tc-tag.creative { color: var(--primary); background: rgba(226, 165, 59, 0.1); width: fit-content; }
+  
+  .tc-card {
+    background: rgba(7, 19, 21, 0.4); border: 1px solid var(--border); padding: 24px; border-radius: 8px;
+    transition: var(--transition);
+  }
+  .tc-card:hover { border-color: var(--border-hover); }
+  .tc-card.highlight { border-left: 3px solid var(--primary); }
+  
+  .tc-body p { font-size: 1.15rem; font-weight: 500; line-height: 1.6; }
+  .tc-body p.arabic { font-family: var(--font-arabic); direction: rtl; font-size: 1.3rem; }
+  .tc-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; display: block; }
+  
+  /* Fade Transitions for JS */
+  .fade-out { opacity: 0; transform: translateY(5px); transition: opacity 0.25s ease, transform 0.25s ease; }
+  .fade-in { opacity: 1; transform: translateY(0); transition: opacity 0.25s ease, transform 0.25s ease; }
+
+  /* ---------- SELECTED WORK / PROJECTS ---------- */
+  .portfolio-filters {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; justify-content: center;
+  }
+  .filter-btn {
+    background: none; border: 1px solid var(--border); padding: 10px 22px; border-radius: 30px;
+    color: var(--text-muted); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+  }
+  .filter-btn:hover { border-color: var(--text-muted); color: var(--text-champagne); }
+  .filter-btn.active { background: var(--primary); border-color: var(--primary); color: var(--bg); }
+  
+  .proj-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;
+  }
+  .proj-card {
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 40px; transition: var(--transition); display: flex; flex-direction: column;
+    justify-content: space-between; position: relative; overflow: hidden;
+  }
+  .proj-card::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--primary); transform: scaleY(0); transition: transform 0.3s ease;
+  }
+  .proj-card:hover {
+    background: var(--bg-surface-hover); transform: translateY(-6px); border-color: var(--border-hover);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  }
+  .proj-card:hover::after { transform: scaleY(1); }
+  
+  .proj-top { margin-bottom: 24px; }
+  .proj-cat {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--primary); font-weight: 700;
+  }
+  .proj-card h3 { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 500; margin-top: 12px; }
+  .proj-card p { margin-top: 14px; font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+  
+  .proj-footer { margin-top: 30px; }
+  .proj-clients-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); opacity: 0.6; display: block; margin-bottom: 10px; }
+  .proj-clients { display: flex; gap: 8px; flex-wrap: wrap; }
+  .client-pill {
+    font-size: 0.78rem; border: 1px solid var(--border); padding: 5px 12px; border-radius: 20px;
+    color: var(--text-champagne); background: rgba(7, 19, 21, 0.3); font-weight: 500;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline { position: relative; border-left: 1px solid var(--border); margin: 40px 0 0 8px; }
+  .tl-item { position: relative; padding: 0 0 54px 44px; transition: var(--transition); }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -6px; top: 6px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--primary);
+    transition: var(--transition);
+  }
+  .tl-item:hover::before { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+  
+  .tl-header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 10px; }
+  .tl-role { font-family: var(--font-heading); font-weight: 500; font-size: 1.35rem; transition: color 0.3s; }
+  .tl-item:hover .tl-role { color: var(--primary); }
+  
+  .tl-meta { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: var(--primary); }
+  .tl-meta span.date { color: var(--text-muted); font-weight: 500; }
+  .tl-desc { margin-top: 14px; color: var(--text-muted); max-width: 680px; font-size: 0.98rem; line-height: 1.65; }
+
+  /* ---------- TOOLS & CERTIFICATIONS ---------- */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-top: 40px; }
+  .tool-card {
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 6px;
+    padding: 20px; text-align: center; transition: var(--transition);
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+  }
+  .tool-card:hover { border-color: var(--primary); transform: translateY(-4px); background: var(--bg-surface-hover); }
+  .tool-icon { color: var(--primary); font-size: 1.5rem; }
+  .tool-name { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 500; }
+
+  /* ---------- CONTACT FOOTER ---------- */
+  footer {
+    background: radial-gradient(ellipse at 50% 0%, rgba(226, 165, 59, 0.08), transparent 60%), var(--bg);
+    border-top: 1px solid var(--border); padding: 120px 0 60px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: start; }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .contact-head { font-family: var(--font-heading); font-weight: 500; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.12; }
+  
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+    transition: var(--transition); font-size: 1.05rem;
+  }
+  .contact-link-item:hover { color: var(--primary); padding-left: 10px; border-bottom-color: var(--border-hover); }
+  .contact-link-item .arrow { opacity: 0; transition: var(--transition); transform: translateX(-10px); color: var(--primary); }
+  .contact-link-item:hover .arrow { opacity: 1; transform: translateX(0); }
+  
+  /* Quick Contact Form */
+  .footer-right {
+    background: var(--bg-surface); border: 1px solid var(--border); padding: 40px; border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .form-title { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 500; margin-bottom: 24px; color: var(--text-champagne); }
+  .form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+  .form-input {
+    background: rgba(7, 19, 21, 0.4); border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 16px; color: var(--text-champagne); font-family: var(--font-body);
+    font-size: 0.92rem; transition: var(--transition);
+  }
+  .form-input:focus { border-color: var(--primary); outline: none; background: rgba(7, 19, 21, 0.6); }
+  textarea.form-input { min-height: 120px; resize: vertical; }
+  
+  .foot-bottom {
+    margin-top: 100px; padding-top: 40px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted);
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  /* ---------- MOBILE STYLING ---------- */
+  @media (max-width: 991px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+    .hero-cta { justify-content: center; }
+    .ticker { margin: 0 auto; }
+    .hero-image-wrapper { max-width: 300px; }
+    
+    .about-grid { grid-template-columns: 1fr; gap: 50px; }
+    .about-image-wrapper { max-width: 320px; }
+    
+    .tc-body { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+    .tc-source-col { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 30px; }
+    
+    .proj-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 50px; }
+  }
+
+  @media (max-width: 768px) {
+    nav .wrap { height: 70px; }
+    .navlinks {
+      position: fixed; top: 70px; left: 0; right: 0; bottom: 0;
+      background: var(--bg); flex-direction: column; justify-content: center;
+      gap: 30px; padding: 40px; transform: translateX(100%); transition: var(--transition);
+      z-index: 99; border-top: 1px solid var(--border);
+    }
+    .navlinks.open { transform: translateX(0); }
+    .nav-toggle { display: block; }
+    
+    section { padding: 80px 0; }
+    .tc-body { padding: 20px; }
+    .tl-header { flex-direction: column; gap: 6px; }
+    .tl-meta { margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="wrap">
+    <div class="logo">Menna<span>.</span>Mohamed</div>
+    <button class="nav-toggle" id="nav-btn" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="navlinks" id="nav-menu">
+      <a href="#about">About</a>
+      <a href="#transcreation">Transcreation</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+      <div class="eyebrow">Senior Translator · Transcreator · Reviewer</div>
+      <h1>Words that travel,<br>and arrive <em>untranslated in feel.</em></h1>
+      <p class="hero-sub">7+ years adapting global brands, games, and clinical content into natural Arabic. Trusted by Spotify, Uber, Mayo Clinic, and League of Legends to capture the heart of their message.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#projects">View selected work</a>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span class="en"><small>EN</small> Translated with absolute care.</span>
+          <span class="ar"><small>AR</small> مترجم بعناية فائقة واهتمام.</span>
+          <span class="es"><small>ES</small> Traducido con absoluto cuidado.</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-image-wrapper">
+      <div class="hero-image-container">
+        <img src="Menna0.jpeg" alt="Menna Mohamed" class="hero-image">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- BRAND LOGO SCROLL MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-content">
+    <div class="marquee-item"><span>·</span> Spotify</div>
+    <div class="marquee-item"><span>·</span> Uber</div>
+    <div class="marquee-item"><span>·</span> League of Legends</div>
+    <div class="marquee-item"><span>·</span> Fortnite</div>
+    <div class="marquee-item"><span>·</span> Mayo Clinic</div>
+    <div class="marquee-item"><span>·</span> Busuu</div>
+    <div class="marquee-item"><span>·</span> Puck (UAE)</div>
+    <div class="marquee-item"><span>·</span> Horizon Zero Dawn</div>
+    <div class="marquee-item"><span>·</span> Clash of Clans</div>
+    <div class="marquee-item"><span>·</span> Cincinnati Hospital</div>
+    <!-- Duplicate for infinite looping -->
+    <div class="marquee-item"><span>·</span> Spotify</div>
+    <div class="marquee-item"><span>·</span> Uber</div>
+    <div class="marquee-item"><span>·</span> League of Legends</div>
+    <div class="marquee-item"><span>·</span> Fortnite</div>
+    <div class="marquee-item"><span>·</span> Mayo Clinic</div>
+    <div class="marquee-item"><span>·</span> Busuu</div>
+    <div class="marquee-item"><span>·</span> Puck (UAE)</div>
+    <div class="marquee-item"><span>·</span> Horizon Zero Dawn</div>
+    <div class="marquee-item"><span>·</span> Clash of Clans</div>
+    <div class="marquee-item"><span>·</span> Cincinnati Hospital</div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="about reveal" id="about">
+  <div class="wrap about-grid">
+    <div class="about-image-wrapper">
+      <div class="about-image-container">
+        <img src="Menna.jpeg" alt="Menna Mohamed" class="about-image">
+      </div>
+    </div>
+    <div class="about-content">
+      <div>
+        <div class="num">01 · About Me</div>
+        <h2>Localization that protects brand voice, not just meaning.</h2>
+      </div>
+      <p>I'm a Cairo-based senior translator and reviewer. Over the past 7 years, I've specialized in translating and transcreating marketing campaigns, AAA games, e-learning paths, and medical journals. My philosophy is simple: translation shouldn't read like a copy. It should read as if it were originally written in the target language.</p>
+      
+      <div class="langs">
+        <div class="lang-chip"><span class="dot"></span>Arabic — Native</div>
+        <div class="lang-chip"><span class="dot"></span>English — Fluent</div>
+        <div class="lang-chip"><span class="dot"></span>Spanish — Proficient</div>
+      </div>
+      
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Experience</span>
+          <div class="stat-val">7+ Years</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Key Industries</span>
+          <div class="stat-val">Gaming · Marketing · Medical</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE TRANSCREATION DEMO -->
+<section class="transcreation-section reveal" id="transcreation">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">02 · Creative Transcreation</div>
+      <h2>Witness the difference</h2>
+    </div>
+    
+    <div class="tc-widget">
+      <div class="tc-nav">
+        <button class="tc-tab active" onclick="switchTranscreation(0)">Spotify Campaign</button>
+        <button class="tc-tab" onclick="switchTranscreation(1)">Puck UAE Brand Slogan</button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-source-col">
+          <span class="tc-tag source" id="tc-brand">Spotify Campaign</span>
+          <span class="tc-label" style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">English Source Slogan</span>
+          <p id="tc-orig">"Where words fail, music speaks."</p>
+        </div>
+        <div class="tc-dest-col">
+          <div class="tc-card">
+            <span class="tc-tag literal">Literal Translation (ترجمة حرفية)</span>
+            <p class="arabic" id="tc-lit">"حيث تفشل الكلمات، تتحدث الموسيقى."</p>
+            <span class="tc-meta" id="tc-lit-feed">Dry, word-for-word translation; lacks emotional resonance.</span>
+          </div>
+          <div class="tc-card highlight">
+            <span class="tc-tag creative">Creative Transcreation (تعريب إبداعي)</span>
+            <p class="arabic" id="tc-trans">"حين تعجز الكلمات، تنطق الموسيقى بألف معنى."</p>
+            <span class="tc-meta" id="tc-trans-feed">Poetic and deep; uses native idioms to touch the heart.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORK / PROJECTS -->
+<section class="portfolio reveal" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">03 · Selected Work</div>
+      <h2>Successful projects across domains</h2>
+    </div>
+    
+    <div class="portfolio-filters">
+      <button class="filter-btn active" data-filter="all">All Specialties</button>
+      <button class="filter-btn" data-filter="marketing">Marketing & Transcreation</button>
+      <button class="filter-btn" data-filter="gaming">Gaming Localization</button>
+      <button class="filter-btn" data-filter="medical">Medical Translation</button>
+      <button class="filter-btn" data-filter="education">EdTech & Education</button>
+    </div>
+    
+    <div class="proj-grid">
+      <!-- Card 1 -->
+      <div class="proj-card" data-category="marketing">
+        <div class="proj-top">
+          <span class="proj-cat">Marketing & Transcreation</span>
+          <h3>Global brand campaigns</h3>
+          <p>Adapting creative marketing copy, digital ads, and platform UI to fit local Arabic dialects and Gulf cultural nuances, ensuring brand identity remains strong.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="proj-clients-label">Representative Brands</span>
+          <div class="proj-clients">
+            <span class="client-pill">Spotify</span>
+            <span class="client-pill">Uber</span>
+            <span class="client-pill">Puck (UAE)</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="proj-card" data-category="gaming">
+        <div class="proj-top">
+          <span class="proj-cat">Gaming Localization</span>
+          <h3>AAA & Live-Service Titles</h3>
+          <p>Localization of gaming scripts, UI, and character lore. Translating fantasy elements and terminology creatively while preserving character voice for Arab gamers.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="proj-clients-label">Representative Brands</span>
+          <div class="proj-clients">
+            <span class="client-pill">League of Legends</span>
+            <span class="client-pill">Fortnite</span>
+            <span class="client-pill">PES</span>
+            <span class="client-pill">Horizon Zero Dawn</span>
+            <span class="client-pill">Clash of Clans</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="proj-card" data-category="medical">
+        <div class="proj-top">
+          <span class="proj-cat">Medical Translation</span>
+          <h3>Clinical & Patient Care Content</h3>
+          <p>Translating scientific research, hospital workflows, and patient guides, maintaining terminology accuracy while ensuring high readability for healthcare professionals and patients.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="proj-clients-label">Representative Brands</span>
+          <div class="proj-clients">
+            <span class="client-pill">Mayo Clinic</span>
+            <span class="client-pill">Cincinnati Children's Hospital</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 4 -->
+      <div class="proj-card" data-category="education">
+        <div class="proj-top">
+          <span class="proj-cat">EdTech & Education</span>
+          <h3>E-Learning platforms</h3>
+          <p>Localizing structured lessons, educational videos, curricula, and applications, making educational programs culturally understandable and grammatically correct.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="proj-clients-label">Representative Brands</span>
+          <div class="proj-clients">
+            <span class="client-pill">Busuu</span>
+            <span class="client-pill">Edison Learning Schools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="experience reveal" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">04 · Journey</div>
+      <h2>Professional experience</h2>
+    </div>
+    
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-role">Senior Translator & Reviewer</div>
+          <div class="tl-meta">
+            <span>Loc-Camp</span>
+            <span class="date">Nov 2023 – Present</span>
+          </div>
+        </div>
+        <p class="tl-desc">Leading localization quality control. Refining terminology, styling guidelines, and transcreation strategies for global digital products including Spotify's primary Arabic user experience.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-role">Senior Transcreator</div>
+          <div class="tl-meta">
+            <span>Future Group</span>
+            <span class="date">Oct 2022 – Nov 2023</span>
+          </div>
+        </div>
+        <p class="tl-desc">Adapting high-level creative concepts and campaigns for international brands to connect naturally with consumers in the Gulf (GCC) and broader Middle East markets.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-role">Games Localization Specialist</div>
+          <div class="tl-meta">
+            <span>Arlation</span>
+            <span class="date">2020 – 2022</span>
+          </div>
+        </div>
+        <p class="tl-desc">Translated, reviewed, and culturally localized gaming environments, audio scripts, and interface texts for global publishers.</p>
+      </div>
+      
+      <div class="tl-item">
+        <div class="tl-header">
+          <div class="tl-role">Linguistic Translator</div>
+          <div class="tl-meta">
+            <span>Bayan Tech</span>
+            <span class="date">2018 – 2020</span>
+          </div>
+        </div>
+        <p class="tl-desc">Laid down technical translation foundations across multiple domains, including legal, e-commerce, and corporate communications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS & CERTIFICATIONS -->
+<section class="tools reveal" id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">05 · Workspace</div>
+      <h2>Translation technology & credentials</h2>
+    </div>
+    
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">Trados Studio</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Memoq</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Smartling</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">XTM Cloud</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Phrase (Memosource)</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">ICDL Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FOOTER -->
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div class="footer-left">
+      <div>
+        <div class="num">06 · Get in Touch</div>
+        <h2 class="contact-head">Let's craft copy that native audiences connect with.</h2>
+      </div>
+      
+      <div class="contact-links">
+        <a href="mailto:Mennah421@gmail.com" class="contact-link-item">
+          <span>Email — Mennah421@gmail.com</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="tel:01271931707" class="contact-link-item">
+          <span>Phone — 01271931707</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/menna-mohamed-sab708187" target="_blank" rel="noopener" class="contact-link-item">
+          <span>LinkedIn — menna-mohamed-sab708187</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-right">
+      <h3 class="form-title">Start a project</h3>
+      <form action="#" onsubmit="event.preventDefault(); alert('Thank you! This form is a mockup and your data is safe.');">
+        <div class="form-group">
+          <label for="form-name" class="form-label">Full Name</label>
+          <input type="text" id="form-name" class="form-input" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="form-email" class="form-label">Email Address</label>
+          <input type="email" id="form-email" class="form-input" placeholder="email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="form-msg" class="form-label">Project Details</label>
+          <textarea id="form-msg" class="form-input" placeholder="Describe the scope, languages, and timelines..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+      </form>
+    </div>
+  </div>
+  
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>© 2026 Menna Mohamed. All rights reserved.</span>
+      <span>Cairo, Egypt · Senior Arabic Localization Expert</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile Nav Toggle
+  const navBtn = document.getElementById('nav-btn');
+  const navMenu = document.getElementById('nav-menu');
+  
+  navBtn.addEventListener('click', () => {
+    navBtn.classList.toggle('open');
+    navMenu.classList.toggle('open');
+  });
+
+  // Close mobile nav when clicking a link
+  const navLinks = document.querySelectorAll('.navlinks a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navBtn.classList.remove('open');
+      navMenu.classList.remove('open');
+    });
+  });
+
+  // Nav Scroll Style
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Transcreation Widget Switcher Data
+  const tcData = [
+    {
+      orig: '"Where words fail, music speaks."',
+      lit: '"حيث تفشل الكلمات، تتحدث الموسيقى."',
+      litFeed: 'Dry, word-for-word translation; lacks emotional resonance.',
+      trans: '"حين تعجز الكلمات، تنطق الموسيقى بألف معنى."',
+      transFeed: 'Poetic and deep; uses native idioms to touch the heart.',
+      brand: 'Spotify Campaign'
+    },
+    {
+      orig: '"Taste that brings us together"',
+      lit: '"طعم يجمعنا معًا"',
+      litFeed: 'Simple literal translation; reads like translated advertising.',
+      trans: '"مذاقٌ يجمع القلوب، ويحيي اللّمات."',
+      transFeed: 'Evocative; captures Arab cultural hospitality and family gathering ("اللّمات").',
+      brand: 'Puck (UAE) Campaign'
+    }
+  ];
+
+  function switchTranscreation(index) {
+    const tabs = document.querySelectorAll('.tc-tab');
+    tabs.forEach((tab, i) => tab.classList.toggle('active', i === index));
+    
+    const brandLabel = document.getElementById('tc-brand');
+    const origText = document.getElementById('tc-orig');
+    const litText = document.getElementById('tc-lit');
+    const litFeed = document.getElementById('tc-lit-feed');
+    const transText = document.getElementById('tc-trans');
+    const transFeed = document.getElementById('tc-trans-feed');
+    
+    // Add fade out
+    const animElements = [brandLabel, origText, litText, litFeed, transText, transFeed];
+    animElements.forEach(el => el.classList.add('fade-out'));
+    
+    setTimeout(() => {
+      brandLabel.innerText = tcData[index].brand;
+      origText.innerText = tcData[index].orig;
+      litText.innerText = tcData[index].lit;
+      litFeed.innerText = tcData[index].litFeed;
+      transText.innerText = tcData[index].trans;
+      transFeed.innerText = tcData[index].transFeed;
+      
+      // Remove fade out and fade in
+      animElements.forEach(el => {
+        el.classList.remove('fade-out');
+        el.classList.add('fade-in');
+      });
+    }, 200);
+  }
+
+  // Portfolio Category Filtering
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projCards = document.querySelectorAll('.proj-card');
+  
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      const filterValue = btn.getAttribute('data-filter');
+      
+      projCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filterValue === 'all' || category === filterValue) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px) scale(0.95)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 300);
+        }
+      });
+    });
+  });
+
+  // Reveal Sections on Scroll (Intersection Observer)
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+  
+  revealElements.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
